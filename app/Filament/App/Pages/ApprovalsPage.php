@@ -5,6 +5,7 @@ namespace App\Filament\App\Pages;
 use App\Models\LoanDisbursement;
 use App\Models\PaymentReversal;
 use App\Services\AuditService;
+use App\Services\LoanAgreementService;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Textarea;
 use Filament\Notifications\Notification;
@@ -54,7 +55,8 @@ class ApprovalsPage extends Page implements HasTable
                     ->state(fn (LoanDisbursement $record) => $record->loan?->agreement?->isComplete() ? 'Signed' : 'Not signed')
                     ->badge()
                     ->color(fn (string $state) => $state === 'Signed' ? 'success' : 'warning')
-                    ->url(fn (LoanDisbursement $record) => \App\Filament\App\Resources\LoanResource::getUrl('agreement', ['record' => $record->loan_id])),
+                    ->url(fn (LoanDisbursement $record) => \App\Filament\App\Resources\LoanResource::getUrl('agreement', ['record' => $record->loan_id]))
+                    ->tooltip(fn (string $state) => $state === 'Signed' ? 'Open the signed agreement' : 'Open the agreement to get it signed'),
                 TextColumn::make('requester.full_name')->label('Requested By'),
                 TextColumn::make('requested_at')->since()->label('Requested'),
             ])
@@ -64,13 +66,24 @@ class ApprovalsPage extends Page implements HasTable
                     ->color('success')
                     ->icon('heroicon-o-check')
                     ->requiresConfirmation()
-                    ->modalDescription(fn (LoanDisbursement $record) => $record->loan?->agreement?->isComplete()
-                        ? 'The loan agreement is signed. Release the money?'
-                        : 'Heads up: the borrower has not signed the loan agreement yet. Release the money anyway?')
+                    ->modalDescription('The loan agreement is signed. Release the money?')
+                    ->disabled(fn (LoanDisbursement $record) => ! LoanAgreementService::isSigned($record->loan))
+                    ->tooltip(fn (LoanDisbursement $record) => LoanAgreementService::isSigned($record->loan)
+                        ? null
+                        : 'The loan agreement must be signed before the money is released.')
                     ->visible(fn () => auth()->user()->can('disbursements:authorise'))
                     ->action(function (LoanDisbursement $record) {
                         if ($record->requested_by === auth()->id()) {
                             Notification::make()->title('Cannot authorise your own request')->danger()->send();
+                            return;
+                        }
+                        // Checked again here, from the database, in case the screen was stale.
+                        if (! LoanAgreementService::isSigned($record->loan()->first())) {
+                            Notification::make()
+                                ->title('Loan agreement not signed')
+                                ->body('Have the borrower, guarantor and an official sign the agreement first.')
+                                ->danger()
+                                ->send();
                             return;
                         }
                         $record->update([

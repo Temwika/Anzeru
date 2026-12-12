@@ -69,7 +69,7 @@
             </span>
             <span class="ch-agr-nudge-text">
                 <strong>{{ $agreement ? 'Loan agreement in progress' : 'Loan agreement not signed yet' }}</strong>
-                <small>{{ $loan->status === 'pending_disbursement' ? 'Have the borrower sign before the money goes out.' : 'Get the borrower, guarantor and an official to sign it.' }} Takes about 5 minutes.</small>
+                <small>{{ $loan->status === 'pending_disbursement' ? 'The money can\'t be released until it is signed.' : 'Get the borrower, guarantor and an official to sign it.' }} Takes about 5 minutes.</small>
             </span>
             <span class="ch-agr-nudge-cta">{{ $agreement ? 'Continue' : 'Start signing' }} →</span>
         </a>

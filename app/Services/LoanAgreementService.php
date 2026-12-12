@@ -162,6 +162,13 @@ class LoanAgreementService
         return 'K ' . number_format($value, 2);
     }
 
+    /** Money may only be released once everyone has signed. Reads the database, not a cached relation. */
+    public static function isSigned(?Loan $loan): bool
+    {
+        return $loan !== null
+            && LoanAgreement::where('loan_id', $loan->id)->whereNotNull('completed_at')->exists();
+    }
+
     public static function canSign(?User $user): bool
     {
         return (bool) $user?->can('disbursements:request');
