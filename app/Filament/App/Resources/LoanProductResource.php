@@ -24,7 +24,8 @@ class LoanProductResource extends Resource
         return $form->schema([
             Forms\Components\Section::make()->columns(2)->schema([
                 Forms\Components\TextInput::make('name')->required(),
-                Forms\Components\TextInput::make('code')->required()->maxLength(16)->uppercase(),
+                Forms\Components\TextInput::make('code')->required()->maxLength(16)->extraInputAttributes(['style' => 'text-transform: uppercase'])
+                    ->dehydrateStateUsing(fn (?string $state) => strtoupper(trim((string) $state))),
                 Forms\Components\Textarea::make('description')->columnSpanFull(),
                 Forms\Components\Select::make('interest_method')
                     ->options([

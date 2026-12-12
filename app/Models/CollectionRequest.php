@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use App\Traits\BelongsToTenant;
 use Illuminate\Database\Eloquent\Model;
 
 class CollectionRequest extends Model
 {
+    use HasUuids;
     use BelongsToTenant;
 
     protected $table = 'collection_requests';

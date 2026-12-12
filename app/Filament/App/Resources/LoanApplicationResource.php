@@ -192,7 +192,9 @@ class LoanApplicationResource extends Resource
     {
         $data['id'] = (string) Str::uuid();
         $data['tenant_id'] = app()->bound('tenant') ? app('tenant')->id : null;
-        $data['branch_id'] = auth()->user()->branches()->first()?->id ?? null;
+        // The application belongs to the borrower's branch; staff without branches (admins) can still file it.
+        $data['branch_id'] = Customer::whereKey($data['customer_id'] ?? null)->value('branch_id')
+            ?? auth()->user()->branches()->first()?->id;
         $data['submitted_by'] = auth()->id();
         $data['assessment'] = [];
         $data['submitted_at'] = now();

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use App\Traits\BelongsToTenant;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
@@ -9,6 +10,7 @@ use Illuminate\Support\Str;
 /** An SMS (or other message) to a borrower, queued until a gateway sends it. */
 class OutboundMessage extends Model
 {
+    use HasUuids;
     use BelongsToTenant;
 
     protected $table = 'notifications';

@@ -52,7 +52,8 @@ class UserResource extends Resource
                     ->label('Branch Access')
                     ->multiple()
                     ->options(fn () => Branch::pluck('name', 'id'))
-                    ->relationship('branches', 'name'),
+                    ->relationship('branches', 'name')
+                    ->pivotData(fn () => ['tenant_id' => app()->bound('tenant') ? app('tenant')->id : null]),
             ]),
         ]);
     }

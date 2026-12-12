@@ -44,9 +44,12 @@ services:
         value: local
       - key: MAIL_MAILER
         value: log
-      # Loads the demo institution and logins on the first deploy only. Set to "false" for real use.
+      # "true" loads the demo institution and logins into an empty database on deploy.
+      # With "false", open the service's Shell tab after the first deploy and run:
+      #   php artisan chilimbitso:setup
+      # It asks for the institution, its branches and the first admin login.
       - key: SEED_DEMO
-        value: "true"
+        value: "false"
     # Uploaded documents live in storage/app. On the free plan they are lost on each deploy;
     # on a paid plan, uncomment this to keep them.
     # disk:

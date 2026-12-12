@@ -10,6 +10,11 @@ class EditUser extends EditRecord
 {
     protected static string $resource = UserResource::class;
 
+    protected function afterSave(): void
+    {
+        $this->record->syncRoles([$this->record->role]);
+    }
+
     protected function getHeaderActions(): array
     {
         return [

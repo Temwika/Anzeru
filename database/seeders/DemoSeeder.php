@@ -427,27 +427,6 @@ class DemoSeeder extends Seeder
 
     private function seedChart(string $tenantId): void
     {
-        $accounts = [
-            ['1001', 'Cash on Hand',          'asset'],
-            ['1002', 'Bank Account',           'asset'],
-            ['1003', 'MTN Mobile Money',       'asset'],
-            ['1004', 'Airtel Money',           'asset'],
-            ['1100', 'Loans Receivable',       'asset'],
-            ['2001', 'Customer Credits',       'liability'],
-            ['3001', 'Capital Fund',           'equity'],
-            ['4001', 'Interest Income',        'income'],
-            ['4002', 'Processing Fee Income',  'income'],
-            ['4003', 'Penalty Income',         'income'],
-            ['5001', 'Loan Loss Expense',      'expense'],
-        ];
-        foreach ($accounts as [$code, $name, $type]) {
-            DB::table('chart_of_accounts')->insert([
-                'id' => Str::uuid()->toString(),
-                'tenant_id' => $tenantId,
-                'code' => $code,
-                'name' => $name,
-                'type' => $type,
-            ]);
-        }
+        \App\Services\InstitutionSetupService::seedChart($tenantId);
     }
 }
