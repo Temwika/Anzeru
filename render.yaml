@@ -1,0 +1,63 @@
+# Render Blueprint for Chilimbitso (Laravel + Filament).
+# Render dashboard -> New -> Blueprint -> pick this repo -> Apply.
+# One Docker web service (nginx, PHP-FPM, scheduler, queue worker) and a Postgres database.
+# APP_KEY is generated on the first deploy; APP_URL is taken from Render's public address.
+services:
+  - type: web
+    name: chilimbitso
+    runtime: docker
+    plan: free            # starter or above keeps it awake and allows the disk below
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /up
+    autoDeploy: true
+    branch: main
+    envVars:
+      - key: APP_NAME
+        value: Chilimbitso Money Lending
+      - key: APP_KEY
+        generateValue: true
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: warning
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        fromDatabase:
+          name: chilimbitso-db
+          property: connectionString
+      - key: SESSION_DRIVER
+        value: database
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: database
+      - key: FILESYSTEM_DISK
+        value: local
+      - key: MAIL_MAILER
+        value: log
+      # Loads the demo institution and logins on the first deploy only. Set to "false" for real use.
+      - key: SEED_DEMO
+        value: "true"
+    # Uploaded documents live in storage/app. On the free plan they are lost on each deploy;
+    # on a paid plan, uncomment this to keep them.
+    # disk:
+    #   name: storage
+    #   mountPath: /var/www/html/storage/app
+    #   sizeGB: 1
+
+databases:
+  - name: chilimbitso-db
+    plan: free            # free databases expire after 30 days; use basic-256mb or above for real data
+    region: frankfurt
+    databaseName: chilimbitso
+    user: chilimbitso
+    postgresMajorVersion: "16"

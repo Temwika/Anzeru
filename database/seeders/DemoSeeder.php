@@ -13,6 +13,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
 class DemoSeeder extends Seeder
@@ -58,7 +59,7 @@ class DemoSeeder extends Seeder
 
     public function run(): void
     {
-        DB::statement('SET FOREIGN_KEY_CHECKS=0');
+        Schema::disableForeignKeyConstraints();
 
         $ph = Hash::make(self::PASSWORD);
 
@@ -176,7 +177,7 @@ class DemoSeeder extends Seeder
             $customers[] = $custId;
         }
 
-        DB::statement('SET FOREIGN_KEY_CHECKS=1');
+        Schema::enableForeignKeyConstraints();
 
         // --- Loans, disbursements, payments ---
         [$appCount, $loanCount, $payCount] = $this->seedLoans(

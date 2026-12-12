@@ -78,7 +78,7 @@ class LoanApplicationResource extends Resource
             Forms\Components\Section::make()->columns(2)->schema([
                 Forms\Components\Select::make('customer_id')
                     ->label('Borrower')
-                    ->options(fn () => Customer::selectRaw("id, first_name || ' ' || last_name || ' (' || customer_number || ')' as name")->pluck('name', 'id'))
+                    ->options(fn () => Customer::selectRaw("id, CONCAT(first_name, ' ', last_name, ' (', customer_number, ')') as name")->pluck('name', 'id'))
                     ->searchable()->required(),
                 Forms\Components\Select::make('product_id')
                     ->label('Product')
