@@ -309,7 +309,8 @@ footer a { color: #cbd5e1; text-decoration: none; }
 footer a:hover { color: #fff; }
 footer nav { display: flex; gap: 1.6rem; flex-wrap: wrap; }
 footer .legal small { display: block; margin-top: .2rem; font-size: .8rem; color: #6f80a0; }
-footer .legal b { color: #fdba74; font-weight: 700; }
+footer .legal a.maker { color: #fdba74; font-weight: 700; text-decoration: underline; text-decoration-color: rgb(253 186 116 / .4); text-underline-offset: 3px; }
+footer .legal a.maker:hover { color: #fff; text-decoration-color: currentColor; }
 
 .fab { position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 60; display: none; width: 3.8rem; height: 3.8rem; border-radius: 50%; background: #25d366; color: #04260f; box-shadow: 0 16px 30px -10px rgb(0 0 0 / .5); place-items: center; }
 .fab svg { width: 1.9rem; height: 1.9rem; }
@@ -619,7 +620,7 @@ footer .legal b { color: #fdba74; font-weight: 700; }
             <a href="{{ url('/borrower/login') }}">Borrower sign in</a>
             <a href="{{ url('/app/login') }}">Staff sign in</a>
         </nav>
-        <span class="legal">© {{ now()->year }} {{ $name }}<small>A product by <b>Uplift Services Limited</b></small></span>
+        <span class="legal">© {{ now()->year }} {{ $name }}<small>A product by <a class="maker" href="https://upliftserviceszm.com" target="_blank" rel="noopener">Uplift Services Limited</a></small></span>
     </div>
 </footer>
 
