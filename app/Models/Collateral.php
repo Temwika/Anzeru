@@ -9,6 +9,7 @@ class Collateral extends Model
 {
     use BelongsToTenant;
 
+    protected $table = 'collateral';
     public $incrementing = false;
     protected $keyType = 'string';
     public $timestamps = false;

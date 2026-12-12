@@ -33,6 +33,7 @@ class Loan extends Model
     public function payments() { return $this->hasMany(Payment::class)->orderBy('received_on'); }
     public function activities() { return $this->hasMany(CollectionActivity::class)->latest('created_at'); }
     public function collectionRequests() { return $this->hasMany(CollectionRequest::class); }
+    public function agreement() { return $this->hasOne(LoanAgreement::class); }
 
     public function scopeActive($q) { return $q->where('status', 'active'); }
     public function scopePendingDisbursement($q) { return $q->where('status', 'pending_disbursement'); }

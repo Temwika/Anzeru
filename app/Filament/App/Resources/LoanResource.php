@@ -115,6 +115,7 @@ class LoanResource extends Resource
         return [
             'index' => Pages\ListLoans::route('/'),
             'view'  => Pages\ViewLoan::route('/{record}'),
+            'agreement' => Pages\LoanAgreementPage::route('/{record}/agreement'),
         ];
     }
 }

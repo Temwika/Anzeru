@@ -76,6 +76,8 @@ class DemoSeeder extends Seeder
                 'tagline' => 'Together, We Grow',
                 'address' => 'Sinda District, Eastern Province, Zambia',
                 'phones' => '+260 977 700 630 / +260 976 944 665',
+                'agreementAddress' => 'Last Hope Complex, Sinda Town Centre',
+                'email' => 'chilimbitso@gmail.com',
                 'receiptNote' => 'Thank you for your payment. Please keep this receipt for your records.',
             ],
         ]);

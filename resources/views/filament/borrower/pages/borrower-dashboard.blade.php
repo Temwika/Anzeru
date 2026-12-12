@@ -48,7 +48,8 @@
                             <th class="pb-2 pr-4">Product</th>
                             <th class="pb-2 pr-4 text-right">Principal</th>
                             <th class="pb-2 pr-4 text-right">Outstanding</th>
-                            <th class="pb-2">Status</th>
+                            <th class="pb-2 pr-4">Status</th>
+                            <th class="pb-2">Agreement</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -58,11 +59,21 @@
                             <td class="py-2 pr-4">{{ $loan['product'] }}</td>
                             <td class="py-2 pr-4 text-right">{{ $loan['principal'] }}</td>
                             <td class="py-2 pr-4 text-right font-semibold">{{ $loan['outstanding'] }}</td>
-                            <td class="py-2">
+                            <td class="py-2 pr-4">
                                 <span class="rounded-full px-2 py-0.5 text-xs
                                     {{ $loan['status'] === 'active' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700' }}">
                                     {{ ucfirst(str_replace('_', ' ', $loan['status'])) }}
                                 </span>
+                            </td>
+                            <td class="py-2">
+                                @if ($loan['agreement_signed'])
+                                    <a href="{{ route('agreements.show', $loan['id']) }}" target="_blank"
+                                       style="display:inline-flex;align-items:center;gap:.3rem;font-weight:600;color:#c2410c;text-decoration:none">
+                                        <x-heroicon-o-document-text style="width:1rem;height:1rem" /> View or download
+                                    </a>
+                                @else
+                                    <span style="font-size:.8rem;color:#64748b">Sign at your branch</span>
+                                @endif
                             </td>
                         </tr>
                         @endforeach

@@ -39,7 +39,7 @@ class ApprovalsPage extends Page implements HasTable
     {
         return $table
             ->query(
-                LoanDisbursement::with(['loan.customer', 'loan.product', 'requester'])
+                LoanDisbursement::with(['loan.customer', 'loan.product', 'loan.agreement', 'requester'])
                     ->where('status', 'requested')
             )
             ->columns([
@@ -49,6 +49,12 @@ class ApprovalsPage extends Page implements HasTable
                 TextColumn::make('amount')->money('ZMW')->alignEnd(),
                 TextColumn::make('channel')->badge(),
                 TextColumn::make('destination')->limit(30),
+                TextColumn::make('agreement')
+                    ->label('Agreement')
+                    ->state(fn (LoanDisbursement $record) => $record->loan?->agreement?->isComplete() ? 'Signed' : 'Not signed')
+                    ->badge()
+                    ->color(fn (string $state) => $state === 'Signed' ? 'success' : 'warning')
+                    ->url(fn (LoanDisbursement $record) => \App\Filament\App\Resources\LoanResource::getUrl('agreement', ['record' => $record->loan_id])),
                 TextColumn::make('requester.full_name')->label('Requested By'),
                 TextColumn::make('requested_at')->since()->label('Requested'),
             ])
@@ -58,6 +64,9 @@ class ApprovalsPage extends Page implements HasTable
                     ->color('success')
                     ->icon('heroicon-o-check')
                     ->requiresConfirmation()
+                    ->modalDescription(fn (LoanDisbursement $record) => $record->loan?->agreement?->isComplete()
+                        ? 'The loan agreement is signed. Release the money?'
+                        : 'Heads up: the borrower has not signed the loan agreement yet. Release the money anyway?')
                     ->visible(fn () => auth()->user()->can('disbursements:authorise'))
                     ->action(function (LoanDisbursement $record) {
                         if ($record->requested_by === auth()->id()) {

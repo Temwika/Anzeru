@@ -28,7 +28,7 @@ class BorrowerDashboard extends Page
         if ($this->customer) {
             $loans = Loan::where('customer_id', $this->customer->id)
                 ->whereIn('status', ['active', 'pending_disbursement'])
-                ->with(['product'])
+                ->with(['product', 'agreement'])
                 ->get();
 
             $this->activeLoans = $loans->map(fn ($l) => [
@@ -38,6 +38,7 @@ class BorrowerDashboard extends Page
                 'principal'   => number_format($l->principal, 2),
                 'outstanding' => number_format((float) $l->principal, 2),
                 'status'      => $l->status,
+                'agreement_signed' => (bool) $l->agreement?->isComplete(),
             ])->toArray();
 
             // Find nearest unpaid installment across all active loans

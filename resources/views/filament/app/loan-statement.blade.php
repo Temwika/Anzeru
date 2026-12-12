@@ -61,6 +61,33 @@
         </div>
     @endif
 
+    @php $agreement = $loan->agreement; @endphp
+    @if (! $agreement?->isComplete() && in_array($loan->status, ['pending_disbursement', 'active'], true))
+        <a href="{{ \App\Filament\App\Resources\LoanResource::getUrl('agreement', ['record' => $loan]) }}" class="ch-agr-nudge">
+            <span class="ch-agr-nudge-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="currentColor"><path d="M5.43 2.5A1.75 1.75 0 0 0 3.75 4.25v11.5c0 .97.78 1.75 1.75 1.75h9c.97 0 1.75-.78 1.75-1.75V8.06a1.75 1.75 0 0 0-.51-1.24l-3.56-3.56a1.75 1.75 0 0 0-1.24-.51H5.43Zm1.57 8a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 0 1.5h-4.5A.75.75 0 0 1 7 10.5Zm.75 2.25a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5h-3Z"/></svg>
+            </span>
+            <span class="ch-agr-nudge-text">
+                <strong>{{ $agreement ? 'Loan agreement in progress' : 'Loan agreement not signed yet' }}</strong>
+                <small>{{ $loan->status === 'pending_disbursement' ? 'Have the borrower sign before the money goes out.' : 'Get the borrower, guarantor and an official to sign it.' }} Takes about 5 minutes.</small>
+            </span>
+            <span class="ch-agr-nudge-cta">{{ $agreement ? 'Continue' : 'Start signing' }} →</span>
+        </a>
+        <style>
+            .ch-agr-nudge { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; border-radius: 1rem; background: linear-gradient(90deg, rgb(242 107 29 / .1), rgb(242 107 29 / .03)); outline: 1px solid rgb(242 107 29 / .35); text-decoration: none; transition: transform .2s var(--ch-ease), box-shadow .2s; }
+            .ch-agr-nudge:hover { transform: translateY(-1px); box-shadow: var(--ch-shadow-lift); }
+            .ch-agr-nudge-icon { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: .8rem; background: var(--ch-orange); color: #fff; flex-shrink: 0; }
+            .ch-agr-nudge-icon svg { width: 1.3rem; height: 1.3rem; }
+            .ch-agr-nudge-text { flex: 1; display: grid; gap: .1rem; min-width: 0; }
+            .ch-agr-nudge-text strong { color: #431407; font-size: .95rem; }
+            .ch-agr-nudge-text small { color: #7c2d12; font-size: .82rem; }
+            .ch-agr-nudge-cta { font-weight: 700; font-size: .88rem; color: #c2410c; white-space: nowrap; }
+            .dark .ch-agr-nudge-text strong { color: #fed7aa; }
+            .dark .ch-agr-nudge-text small, .dark .ch-agr-nudge-cta { color: #fdba74; }
+            @media (max-width: 640px) { .ch-agr-nudge-cta { display: none; } }
+        </style>
+    @endif
+
     <section class="ch-panel">
         <h3>Repayment schedule</h3>
         @if ($items->isEmpty())
