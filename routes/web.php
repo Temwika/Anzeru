@@ -2,7 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => redirect('/app'));
+Route::get('/', [App\Http\Controllers\LandingController::class, 'index'])->name('home');
+Route::get('/quote', [App\Http\Controllers\LandingController::class, 'quote'])->middleware('throttle:60,1')->name('quote');
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/receipts/{id}', [App\Http\Controllers\ReceiptController::class, 'show'])

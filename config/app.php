@@ -54,6 +54,9 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    // Which institution the public home page shows (its code). Empty: the first one set up.
+    'public_tenant' => env('PUBLIC_TENANT_CODE'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone
